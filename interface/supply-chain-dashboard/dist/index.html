@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore historical supply chain performance, delivery patterns, late-order risk, and review capacity.">
+  <title>Supply Chain Insights</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">SC</span><span>Supply Chain<span class="brand-sub">INSIGHTS WORKSPACE</span></span></a>
+    <div class="nav-label">ANALYTICS</div>
+    <nav aria-label="Main navigation">
+      <a href="#overview" data-page="overview"><span aria-hidden="true">◫</span>Overview</a>
+      <a href="#delivery" data-page="delivery"><span aria-hidden="true">▤</span>Delivery performance</a>
+      <a href="#risk" data-page="risk"><span aria-hidden="true">◈</span>Risk & forecast</a>
+      <a href="#planning" data-page="planning"><span aria-hidden="true">▥</span>Review planning</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="snapshot-label">HISTORICAL SNAPSHOT</span><p>Jan 2015 – Jan 2018</p><span class="small">DataCo supply chain dataset</span></div>
+  </aside>
+  <main id="main">
+    <div class="topbar"><span>Workspace <span class="slash">/</span> <span id="breadcrumb">Overview</span></span><span class="snapshot-pill">Historical analysis</span></div>
+    <header class="page-header"><div><div class="eyebrow" id="eyebrow">DESCRIPTIVE ANALYTICS</div><h1 id="page-title">Your supply chain, at a glance.</h1><p id="subtitle"></p></div><button id="export" class="button secondary" type="button">Export chart data</button></header>
+    <div id="page-content" aria-live="polite"></div>
+    <footer><span>DataCo · Saved project outputs</span><details><summary>Sources & definitions</summary><div id="source-details"></div></details></footer>
+  </main>
+</body>
+</html>

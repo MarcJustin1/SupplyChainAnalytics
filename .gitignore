@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.jupyter-work/
+.env
+.env.*
+!.env.example
+data/
+outputs/
+.project-backups/
+.openai/
+*.tar.gz

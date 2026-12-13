@@ -1,0 +1,120 @@
+-- TABLE: DataCoSupplyChainDataset
+
+Total Sales =
+SUM ( 'DataCoSupplyChainDataset'[Sales] )
+
+Net Sales =
+SUM ( 'DataCoSupplyChainDataset'[Order Item Total] )
+
+Total Profit =
+SUM ( 'DataCoSupplyChainDataset'[Order Profit Per Order] )
+
+Total Orders =
+DISTINCTCOUNT ( 'DataCoSupplyChainDataset'[Order Id] )
+
+Total Customers =
+DISTINCTCOUNT ( 'DataCoSupplyChainDataset'[Customer Id] )
+
+Total Items =
+DISTINCTCOUNT ( 'DataCoSupplyChainDataset'[Order Item Id] )
+
+Total Units =
+SUM ( 'DataCoSupplyChainDataset'[Order Item Quantity] )
+
+Average Order Value =
+DIVIDE ( [Total Sales], [Total Orders] )
+
+Profit Margin =
+DIVIDE ( [Total Profit], [Total Sales] )
+
+Late Orders =
+CALCULATE (
+    DISTINCTCOUNT ( 'DataCoSupplyChainDataset'[Order Id] ),
+    'DataCoSupplyChainDataset'[Late_delivery_risk] = 1
+)
+
+On-Time Orders =
+[Total Orders] - [Late Orders]
+
+Late Rate =
+DIVIDE ( [Late Orders], [Total Orders] )
+
+Average Shipping Variance =
+AVERAGEX (
+    VALUES ( 'DataCoSupplyChainDataset'[Order Id] ),
+    CALCULATE (
+        MAX ( 'DataCoSupplyChainDataset'[Days for shipping (real)] )
+            - MAX ( 'DataCoSupplyChainDataset'[Days for shipment (scheduled)] )
+    )
+)
+
+-- TABLE: Predictions
+
+Predicted Orders =
+COUNTROWS ( 'Predictions' )
+
+Mean Late Probability =
+AVERAGE ( 'Predictions'[late_probability] )
+
+High-Risk Orders =
+CALCULATE ( COUNTROWS ( 'Predictions' ), 'Predictions'[risk_band] = "High" )
+
+Flagged Late Orders =
+CALCULATE ( COUNTROWS ( 'Predictions' ), 'Predictions'[predicted_late] = TRUE () )
+
+Observed Late Orders =
+SUM ( 'Predictions'[actual_late] )
+
+Observed Late Rate =
+DIVIDE ( [Observed Late Orders], [Predicted Orders] )
+
+-- TABLE: Model Metrics
+
+Average Precision =
+MAX ( 'Model Metrics'[average_precision] )
+
+ROC AUC =
+MAX ( 'Model Metrics'[roc_auc] )
+
+Model Recall =
+MAX ( 'Model Metrics'[recall] )
+
+Brier Score =
+MAX ( 'Model Metrics'[brier_score] )
+
+Decision Threshold =
+MAX ( 'Model Metrics'[threshold] )
+
+-- TABLE: Monthly Forecast
+
+Actual Late Orders Display =
+SUM ( 'Monthly Forecast'[actual_late_orders] )
+
+Forecast Late Orders Display =
+SUM ( 'Monthly Forecast'[forecast_late_orders] )
+
+Actual Late Rate Display =
+AVERAGE ( 'Monthly Forecast'[actual_late_rate] )
+
+Forecast Late Rate Display =
+AVERAGE ( 'Monthly Forecast'[forecast_late_rate] )
+
+Forecast Lower 95 =
+SUM ( 'Monthly Forecast'[late_orders_lower95] )
+
+Forecast Upper 95 =
+SUM ( 'Monthly Forecast'[late_orders_upper95] )
+
+-- TABLE: Policy Summary
+
+Reviewed Orders =
+SUM ( 'Policy Summary'[reviewed_orders] )
+
+Late Orders in Reviewed Queue =
+SUM ( 'Policy Summary'[actual_late_in_reviewed] )
+
+Review Precision =
+AVERAGE ( 'Policy Summary'[review_precision] )
+
+Late Capture Rate =
+AVERAGE ( 'Policy Summary'[late_capture_rate] )
